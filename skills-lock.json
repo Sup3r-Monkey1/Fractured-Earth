@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "skills": {
+    "roblox-vfx": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-vfx/SKILL.md",
+      "computedHash": "b9cc67990c9c07f2158396b96a4ff560df7722ee97c05559ba8c76bbb6aedf69"
+    },
+    "video": {
+      "source": "guimatheus92/mcp-video-analyzer",
+      "commit": "9cfaf42b8e9f1f5d5874b049d1bd7c78a030c0ce",
+      "sourceType": "github",
+      "skillPath": "skills/video/SKILL.md",
+      "computedHash": "c29fc22c305ce4ef8f8908488392d54b027b97db968eb1975ac09362b80e3762"
+    },
+    "video-frames": {
+      "source": "mugnimaestra/video-frames-skill",
+      "commit": "f0d30f9dc8274aa664ba68b528cd3b6d13dd3509",
+      "sourceType": "github",
+      "skillPath": "skills/video-frames/SKILL.md",
+      "computedHash": "4f74df167f82cb78b6d92fe02d10e047dc50764aac33b4e0cbccfefb4e303bb3"
+    }
+  }
+}

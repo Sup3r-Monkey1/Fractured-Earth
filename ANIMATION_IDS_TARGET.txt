@@ -1,0 +1,41 @@
+# Paste the published animation IDs here. Then I wire them into AnimRegistry.
+# Format: archetype = ID (numeric, no quotes)
+
+SingleThrust =
+DoubleBeam =
+GroundSlam =
+SkySummon =
+ExplodeOut =
+PullIn =
+DashLunge =
+Uppercut =
+SlashWide =
+SlashFlurry =
+HeavyPunch =
+Clap =
+BuffRoar =
+ShieldBrace =
+Snap =
+Throw =
+FlightIdle =
+FlightDive =
+
+# Clip names to publish (from Workspace.Model, Anime R15 pack):
+# SingleThrust -> Driving Power Punch
+# DoubleBeam -> Two-Handed Beam
+# GroundSlam -> Ground Impact
+# SkySummon -> Overhead Orb Cast
+# ExplodeOut -> Groundflare Burst
+# PullIn -> Energy Gather Start
+# DashLunge -> Burst Dash
+# Uppercut -> Ascending Hook
+# SlashWide -> Heavy Strike 2
+# SlashFlurry -> Light Strike 1
+# HeavyPunch -> Heavy Strike 3
+# Clap -> Pressure Burst
+# BuffRoar -> Powerhouse Pose
+# ShieldBrace -> Guard Hold
+# Snap -> Blink Strike
+# Throw -> Spiral Throw - Attacker
+# FlightIdle -> Hover Idle
+# FlightDive -> Air Boost Launch

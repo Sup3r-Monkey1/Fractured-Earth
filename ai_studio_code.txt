@@ -1,0 +1,33 @@
+# BLENDER -> ROBLOX PRO VFX GUIDE (READ BEFORE GENERATING ANY ASSET)
+
+## CRITICAL ROBLOX ENGINE LIMITATIONS
+1. **Blender Shader Nodes DO NOT export to Roblox `.fbx`!** Never spend time building complex Principled/Noise/Emission node trees for export.
+2. Roblox ONLY receives **Mesh Geometry + UV Coordinates + PNG Textures**.
+3. Therefore, ALL visual beauty comes from:
+   - **Clean silhouette geometry** (tapered skirts, pinched arcs, twisted spirals, jagged irregular silhouettes—never basic primitive spheres/cylinders).
+   - **Clean rectangular `0-1` UV unwrapping** aligned along the flow direction (length or circumference) so transparent PNG textures slide/fade smoothly across the mesh.
+   - **Custom Alpha/Gradient PNG Textures** generated via Python (`PIL`/`numpy`) alongside every `.fbx` so Roblox `SurfaceAppearance` (`AlphaMode = Enum.AlphaMode.Transparency`) or `Beam` renders crisp wispy streaks, smoke dissolution, lightning forks, or ragged slash edges instead of solid plastic!
+
+## MANDATORY 3D MESH RULES IN BLENDER (`bpy`)
+Every VFX mesh MUST follow these topology rules:
+1. **Crescent Slash Arc:** Create a curved ribbon strip widest in the middle, **pinched to razor-thin vertices at both tips**, bent `110°–160°` around an origin pivot at `(0,0,0)`. Unwrap UVs strictly straight (`U = 0..1` along arc length, `V = 0..1` across blade width).
+2. **Tapered Shockwave Skirt (Never a flat torus!):** Cylinder with no caps, bottom ring wide (`R=2.0`), top ring narrower & elevated (`R=0.8, Z=0.6`), with subtle organic radial wave noise on the top edge. Add `Solidify` only if single-sided visibility fails, OR set `MeshPart.DoubleSided = true` in Roblox.
+3. **Twisted Tornado / Beam Funnel:** Open-ended cylinder/cone with `16–24` vertical subdivisions twisted `360°–540°` along Z, flared wider at top, wavy irregular top/bottom rims. Straight grid UVs so scrolling stripe textures spin down the funnel!
+4. **Atmospheric Impact Dome:** Hemisphere whose bottom edge is jaggedly scalloped (not a flat cut) + subtle radial displacement so expanding shock domes look turbulent.
+5. **Craggy Rock / Ice / Crater Ring:** Low-poly displaced geometry (`Flat` shading via `shade_flat()`) with sharp broken bevels; craters must be built as a ring of angled outward-tilted broken slabs (`8–12` irregular wedges around `(0,0,0)`).
+6. **Origin & Scale:** Always place the pivot/origin at the **exact spawn/contact point** (`(0,0,0)`), apply all transforms (`bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)`), recalculate normals outside (`normals_make_consistent`), and keep under `1,500` tris per VFX mesh.
+
+## EXPORT & SELF-INSPECTION PIPELINE
+1. After generating meshes in Blender, **always take a viewport screenshot via Blender MCP** from a 3/4 angle to verify:
+   - Silhouette looks sharp, dynamic, and asymmetrical (not boxy/primitive).
+   - No inverted faces or pinched overlapping geometry.
+2. Export each mesh individually as `.fbx` using:
+   - `use_selection=True`, `global_scale=0.01`, `apply_scale_options='FBX_SCALE_ALL'`, `axis_forward='-Z'`, `axis_up='Y'`, `mesh_smooth_type='FACE'`.
+3. Also generate matching **512x512 RGBA transparent PNG textures** (e.g., `slash_wispy_alpha.png`, `smoke_dissolve_alpha.png`, `wind_streaks_alpha.png`, `lightning_crackle_alpha.png`, `water_foam_alpha.png`) using Python `Pillow`/`numpy` Perlin/value noise so Roblox meshes have razor-sharp tattered edges and smooth transparency falloff!
+
+## HOW LUAU MUST ANIMATE THESE ASSETS IN ROBLOX (60FPS CLIENT VFX)
+Never spawn a single static `MeshPart`. Combine:
+1. **Dual Opposing Layers:** Outer dark/textured shell rotating one direction + slightly smaller brighter core rotating the opposite direction.
+2. **Easing Curves:** Scale outward fast with `Enum.EasingStyle.Exponential` or `Quad` `Out` (`0.12s–0.3s`), while fading `Transparency` slightly delayed so the shape holds crisp silhouette for 2–3 frames before dissolving.
+3. **Scroll UVs via `Beam` & `ParticleEmitter` Flipbooks/Textures:** Use `Beam` (`TextureSpeed`, `CurveSize`, `Width0/Width1` tapers) for whips, lightning, water jets, and wind ribbons; pair meshes with `ParticleEmitter` chunks (`Concrete`/`Slate` ground color sampled via `Raycast`) + lingering mist (`SizeSequence` growing while `ColorSequence` cools dark).
+4. **Anti-Neon Rule:** Keep `Material = SmoothPlastic` / `Glass` / `Ice` / `Slate` + `SurfaceAppearance` alpha textures instead of slapping `Enum.Material.Neon` over entire meshes. Reserve tiny `PointLight` flashes (`0.08s`) for explosions and lightning snaps only.

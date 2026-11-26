@@ -1,0 +1,44 @@
+{
+    "mcp": {
+        "servers": {
+            "blender-mcp": {
+                "type": "local",
+                "command": [
+                    "C:\\Users\\Rayth\\BlenderPortable\\tools\\uv\\uvx.exe",
+                    "mcp-for-blender"
+                ],
+                "enabled": true,
+                "environment": {
+                    "BLENDER_HOST": "localhost",
+                    "BLENDER_PORT": "9876",
+                    "BLENDER_MCP_SAFE_MODE": "1",
+                    "DISABLE_TELEMETRY": "true"
+                }
+            },
+            "sarvam": {
+                "type": "local",
+                "command": [
+                    "C:\\Users\\Rayth\\BlenderPortable\\tools\\uv\\uvx.exe",
+                    "sarvam-mcp"
+                ],
+                "enabled": true,
+                "protocol": "legacy",
+                "environment": {
+                    "SARVAM_API_KEY": "{env:SARVAM_API_KEY}"
+                }
+            },
+            "video-analyzer": {
+                "type": "local",
+                "command": [
+                    "npx",
+                    "-y",
+                    "mcp-video-analyzer@latest"
+                ],
+                "enabled": true,
+                "environment": {
+                    "MCP_FRAME_MAX_WIDTH": "800"
+                }
+            }
+        }
+    }
+}

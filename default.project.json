@@ -1,0 +1,39 @@
+{
+  "name": "Fractured Earth",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      },
+      "Assets": {
+        "$path": "src/assets",
+        "$ignoreUnknownInstances": true
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "src/client"
+        }
+      }
+    },
+    "client": {
+      "$path": "src/client",
+      "$ignoreUnknownInstances": true
+    },
+    "server": {
+      "$path": "src/server",
+      "$ignoreUnknownInstances": true
+    },
+    "shared": {
+      "$path": "src/shared",
+      "$ignoreUnknownInstances": true
+    }
+  }
+}
